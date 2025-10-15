@@ -36,9 +36,9 @@ let posts = []
 connectDB();
 
 let Post = mongoose.model('Post', {
-    post_title: String,
-    data_hora: String,
-    post_message: String
+    postTitle: String,
+    dataHora: String,
+    postMessage: String
 });
 
 Post.find({})
@@ -54,12 +54,12 @@ Post.find({})
     io.on('connection', socket => {
         console.log("ID do usuário conectado: " + socket.id);
         socket.emit('previousPost', posts);
-        socket.on('sendMessage', data=> {
+        socket.on('sendPost', data=> {
 
             let post = new Post(data);
 
             post.save()
-                .then(
+                .then(() =>
                     socket.broadcast.emit('receivedPost', data)
                 ).catch(error => {
                     console.log('Deu ruim, pae' + error)
